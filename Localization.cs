@@ -86,6 +86,22 @@ namespace ThermalFlaskMod
                 ["TF.OUTDOOR_SPEED"] = "Heat retention speed outdoors",
                 ["TF.DESC_INDOOR_SPEED"] = "How fast the flask cools down while indoors, relative to vanilla. Lower = stays warm longer.",
                 ["TF.DESC_OUTDOOR_SPEED"] = "How fast the flask cools down while outdoors, relative to vanilla. Lower = stays warm longer.",
+                ["TF.SEC_CONTENTS"] = "Capacity and contents",
+                ["TF.CAPACITY"] = "Capacity (liters)",
+                ["TF.DESC_CAPACITY"] = "How much the flask holds. 0.8 is vanilla. Without this mod, contents above vanilla capacity are lost when the save loads.",
+                ["TF.ALLOW_STEWS"] = "Allow stews in the flask",
+                ["TF.DESC_ALLOW_STEWS"] = "Lets the flask store stews and home-made soup. Without this mod, stored stews are lost when the save loads.",
+                ["TF.SEC_REPAIR"] = "Durability and repair",
+                ["TF.REPAIR_ENABLED"] = "Allow flask repair",
+                ["TF.DESC_REPAIR_ENABLED"] = "Adds a Repair option to the flask's inspect screen. Requires scrap metal and simple or quality tools.",
+                ["TF.REPAIR_SCRAP"] = "Scrap metal per repair",
+                ["TF.DESC_REPAIR_SCRAP"] = "How much scrap metal one repair uses.",
+                ["TF.REPAIR_CONDITION"] = "Condition restored",
+                ["TF.DESC_REPAIR_CONDITION"] = "How much condition one successful repair restores, in percent.",
+                ["TF.REPAIR_MINUTES"] = "Repair time (minutes)",
+                ["TF.DESC_REPAIR_MINUTES"] = "Base repair time in minutes. The game may shorten it.",
+                ["TF.WEAR_SPEED"] = "Wear speed",
+                ["TF.DESC_WEAR_SPEED"] = "How fast the flask loses condition over time, relative to vanilla. 0 = no wear over time. Does not affect fall damage.",
             }
         };
 

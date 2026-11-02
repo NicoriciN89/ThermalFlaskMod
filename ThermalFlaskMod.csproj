@@ -28,8 +28,11 @@
     <Reference Include="Assembly-CSharp" />
     <Reference Include="Il2Cppmscorlib" />
     <Reference Include="Il2CppSystem" />
+    <Reference Include="Il2CppTLD.IntBackedUnit" />
     <Reference Include="UnityEngine" />
     <Reference Include="UnityEngine.CoreModule" />
+    <Reference Include="Unity.Addressables" />
+    <Reference Include="Unity.ResourceManager" />
     <Reference Include="ModSettings">
       <HintPath>$(TheLongDarkPath)/Mods/ModSettings.dll</HintPath>
     </Reference>

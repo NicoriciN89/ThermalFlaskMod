@@ -4,7 +4,7 @@ using HarmonyLib;
 using Il2Cpp;
 using Il2CppTLD.Gear;
 
-[assembly: MelonInfo(typeof(ThermalFlaskMod.Core), "ThermalFlaskMod", "1.1.0", "NicoriciN89")]
+[assembly: MelonInfo(typeof(ThermalFlaskMod.Core), "ThermalFlaskMod", "1.3.0", "NicoriciN89")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 [assembly: MelonPriority(200)]
 
@@ -17,6 +17,10 @@ namespace ThermalFlaskMod
             Settings.Initialize();
             LoggerInstance.Msg("ThermalFlaskMod loaded.");
         }
+
+#if DEBUG
+        public override void OnUpdate() => DebugTools.Update();
+#endif
     }
 
     // The game exposes two separate vanilla fields for the flask's heat-loss

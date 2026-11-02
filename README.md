@@ -6,10 +6,22 @@ the Insulated Thermos cools down — indoors and outdoors.
 Range: 0.10x – 5.00x, where 1.00x is vanilla behavior.
 Below 1.0x means the thermos cools down slower and stays warm longer.
 
-Supported languages: English, Russian, French, German, Spanish, Brazilian
-Portuguese, Polish, Czech, Turkish, Italian, Dutch, Japanese, Korean,
-Chinese (Simplified/Traditional). Setting names and descriptions switch
-automatically with the game's language.
+The thermos can also be repaired from its inspect screen with scrap metal and
+simple or quality tools. By default, 1 scrap metal restores 25% condition, with
+a base time of 60 minutes that the game may shorten. The settings let you turn
+repair off and change its cost, condition restored and time, as well as how
+fast the thermos wears out over time (0x – 5x, fall damage is not affected).
+
+The thermos capacity can be raised from the vanilla 0.8 L up to 3 L, and it can
+also store stews and home-made soup, one kind of dish per thermos. If you remove the mod, anything the
+vanilla thermos would not accept (stews, contents above 0.8 L) is lost when the
+save loads, so empty your thermoses first.
+
+Supported languages: all 19 languages of the game — English, German, Russian,
+French, Japanese, Korean, Chinese (Simplified/Traditional), Swedish, Turkish,
+Norwegian, Spanish, Portuguese (Portugal/Brazil), Dutch, Finnish, Italian,
+Polish and Ukrainian. Setting names and descriptions switch automatically with
+the game's language.
 
 ## Installation
 

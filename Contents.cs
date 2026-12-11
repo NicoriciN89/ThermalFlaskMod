@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using Il2Cpp;
 using Il2CppTLD.Gear;
@@ -197,10 +198,36 @@ namespace ThermalFlaskMod
     // restores and destroys the item if there is none, before TryAddItem or the
     // compatibility check ever run. A restored stew is a fresh instance without
     // our DrinkItem, so it has to get one right after it's created.
-    [HarmonyPatch(typeof(GearItem), nameof(GearItem.InstantiateAndDeserializeGearItem),
-        new[] { typeof(string), typeof(GearItemSaveDataProxy), typeof(Transform), typeof(bool), typeof(bool) })]
+    //
+    // Targets every overload by name instead of a fixed parameter list: game
+    // updates (2.61) changed the signature, and a hard-coded one fails to patch.
+    [HarmonyPatch]
     internal static class Patch_GearItem_InstantiateAndDeserialize
     {
+        private const string MethodName = "InstantiateAndDeserializeGearItem";
+
+        private static List<MethodInfo> FindTargets()
+        {
+            var targets = new List<MethodInfo>();
+            foreach (MethodInfo method in AccessTools.GetDeclaredMethods(typeof(GearItem)))
+            {
+                if (method.Name == MethodName && typeof(GearItem).IsAssignableFrom(method.ReturnType))
+                    targets.Add(method);
+            }
+            return targets;
+        }
+
+        private static bool Prepare()
+        {
+            if (FindTargets().Count > 0)
+                return true;
+
+            MelonLogger.Warning($"[ThermalFlaskMod] GearItem.{MethodName} not found - stews stored in flasks may not survive save/load on this game version.");
+            return false;
+        }
+
+        private static IEnumerable<MethodBase> TargetMethods() => FindTargets();
+
         private static void Postfix(GearItem __result)
         {
             if (!FlaskContents.Loading || __result == null || !FlaskContents.IsStew(__result))

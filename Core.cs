@@ -4,7 +4,7 @@ using HarmonyLib;
 using Il2Cpp;
 using Il2CppTLD.Gear;
 
-[assembly: MelonInfo(typeof(ThermalFlaskMod.Core), "ThermalFlaskMod", "1.3.0", "NicoriciN89")]
+[assembly: MelonInfo(typeof(ThermalFlaskMod.Core), "ThermalFlaskMod", "1.3.1", "NicoriciN89")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
 [assembly: MelonPriority(200)]
 

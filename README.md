@@ -23,13 +23,21 @@ Norwegian, Spanish, Portuguese (Portugal/Brazil), Dutch, Finnish, Italian,
 Polish and Ukrainian. Setting names and descriptions switch automatically with
 the game's language.
 
+## Requirements
+
+- [MelonLoader](https://melonwiki.xyz/)
+- [ModSettings](https://github.com/DigitalzombieTLD/ModSettings) **v2.2.6 or
+  newer**, by Digitalzombie and zeobviouslyfakeacc. It adds the in-game
+  settings menu and is already included in `ThermalFlaskMod.zip`. Version 2.2.5
+  throws an error on game 2.61, so replace it if you have it.
+
 ## Installation
 
 1. Install [MelonLoader](https://melonwiki.xyz/) on the game.
 2. Download `ThermalFlaskMod.zip` from [Releases](../../releases) and
    extract both files into the game's `Mods` folder:
    - `ThermalFlaskMod.dll`
-   - `ModSettings.dll`
+   - `ModSettings.dll` (v2.2.6; skip it if you already have a newer version)
 3. Launch the game. The settings are located at:
    `Settings -> Mod Settings -> Thermal Flask`
 
@@ -37,7 +45,7 @@ the game's language.
 
 Requires the .NET 6 SDK and the game installed with MelonLoader (the
 generated Il2Cpp assemblies must exist under
-`MelonLoader/Il2CppAssemblies`).
+`MelonLoader/Il2CppAssemblies`), with `ModSettings.dll` in the `Mods` folder.
 
 1. Open `ThermalFlaskMod.csproj` and set your game path in
    `<TheLongDarkPath>`.

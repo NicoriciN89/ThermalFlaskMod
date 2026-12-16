@@ -102,6 +102,22 @@ namespace ThermalFlaskMod
                 ["TF.DESC_REPAIR_MINUTES"] = "Base repair time in minutes. The game may shorten it.",
                 ["TF.WEAR_SPEED"] = "Wear speed",
                 ["TF.DESC_WEAR_SPEED"] = "How fast the flask loses condition over time, relative to vanilla. 0 = no wear over time. Does not affect fall damage.",
+                ["TF.SEC_HEATING"] = "Heating",
+                ["TF.FIRE_HEATING"] = "Heat the flask by a fire",
+                ["TF.DESC_FIRE_HEATING"] = "A flask placed next to a burning fire warms up along with its contents. It doesn't work while the flask is in your backpack.",
+                ["TF.FIRE_MINUTES"] = "Heating time (minutes)",
+                ["TF.DESC_FIRE_MINUTES"] = "In-game time for a cold flask to become fully hot next to a fire.",
+                ["TF.SHOW_HEAT"] = "Show heat percentage",
+                ["TF.DESC_SHOW_HEAT"] = "Shows how hot the flask is, in percent, next to its contents and in the radial menu.",
+                ["TF.SEC_DRINKING"] = "Drinking",
+                ["TF.RADIAL"] = "Drink from the radial menu",
+                ["TF.DESC_RADIAL"] = "Adds flasks with contents to the drinks in the radial menu. What you don't finish goes back into the flask.",
+                ["TF.PREFERENCE"] = "Drink first",
+                ["TF.DESC_PREFERENCE"] = "Which drink to take from the flask when it holds several.",
+                ["TF.PREF_HIGHEST"] = "Most calories",
+                ["TF.PREF_LOWEST"] = "Fewest calories",
+                ["TF.ALLOW_WATER"] = "Allow water in the flask",
+                ["TF.DESC_ALLOW_WATER"] = "Lets you pour water into the flask. It goes in cold, can be heated by a fire, and warms you up when you drink it hot. Without this mod, stored water is lost when the save loads.",
             }
         };
 

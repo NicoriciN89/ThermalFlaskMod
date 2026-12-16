@@ -16,11 +16,13 @@ namespace ThermalFlaskMod
     // flask. The flask keeps the item itself, so it comes back out unchanged.
     internal static class FlaskContents
     {
-        private const string BrothPrefab = "GEAR_Broth";
-        private const string BrothNameKey = "GAMEPLAY_Broth";
         private const float LoadingCapacityLiters = 1000f;
 
         private static readonly string[] StewPrefixes = { "GEAR_CookedStew", "GEAR_HomeMadeSoup" };
+
+        // Where to take a liquid for stews from, best match first. Broth comes
+        // with the expansion, while tomato soup is in every copy of the game.
+        private static readonly string[] StewLiquidPrefabs = { "GEAR_Broth", "GEAR_TomatoSoupCan" };
 
         private static LiquidType _stewLiquid;
         private static bool _stewLiquidUnavailable;
@@ -60,7 +62,7 @@ namespace ThermalFlaskMod
             drink.m_LiquidType = liquid;
         }
 
-        // All stews share the broth liquid, which the game would happily mix.
+        // All stews share one liquid, which the game would happily mix.
         // A flask should hold one dish, so a stew only joins the same stew.
         internal static bool MatchesContents(InsulatedFlask flask, GearItem gearItem)
         {
@@ -82,8 +84,8 @@ namespace ThermalFlaskMod
             flask.m_Capacity = ItemLiquidVolume.FromLiters(Loading ? LoadingCapacityLiters : Settings.Instance.capacityLiters);
         }
 
-        // The label names the flask's liquid. Stews are stored as broth, so show
-        // the stew's own name when the flask holds a single kind of dish.
+        // The label names the flask's liquid. Stews borrow theirs from another
+        // dish, so show the stew's own name when the flask holds a single kind.
         internal static string FixLabel(InsulatedFlask flask, string label)
         {
             var items = new Il2CppSystem.Collections.Generic.List<GearItem>();
@@ -92,7 +94,7 @@ namespace ThermalFlaskMod
                 return label;
 
             GearItem first = items[0];
-            if (first == null || !IsStew(first))
+            if (first == null || _stewLiquid == null || !IsStew(first))
                 return label;
 
             for (int i = 1; i < items.Count; i++)
@@ -101,7 +103,7 @@ namespace ThermalFlaskMod
                     return label;
             }
 
-            return label.Replace(Localization.Get(BrothNameKey), first.DisplayName);
+            return label.Replace(_stewLiquid.LiquidName.Text(), first.DisplayName);
         }
 
         private static LiquidType GetStewLiquid()
@@ -109,16 +111,18 @@ namespace ThermalFlaskMod
             if (_stewLiquid != null || _stewLiquidUnavailable)
                 return _stewLiquid;
 
-            GameObject prefab = Addressables.LoadAssetAsync<GameObject>(BrothPrefab).WaitForCompletion();
-            DrinkItem broth = prefab != null ? prefab.GetComponent<DrinkItem>() : null;
-            _stewLiquid = broth != null ? broth.m_LiquidType : null;
-
-            if (_stewLiquid == null)
+            foreach (string prefabName in StewLiquidPrefabs)
             {
-                _stewLiquidUnavailable = true;
-                MelonLogger.Warning($"[ThermalFlaskMod] Could not load the liquid from '{BrothPrefab}' - stews can't be stored in the flask.");
+                GameObject prefab = Addressables.LoadAssetAsync<GameObject>(prefabName).WaitForCompletion();
+                DrinkItem dish = prefab != null ? prefab.GetComponent<DrinkItem>() : null;
+                _stewLiquid = dish != null ? dish.m_LiquidType : null;
+                if (_stewLiquid != null)
+                    return _stewLiquid;
             }
-            return _stewLiquid;
+
+            _stewLiquidUnavailable = true;
+            MelonLogger.Warning("[ThermalFlaskMod] Could not find a liquid for stews - they can't be stored in the flask.");
+            return null;
         }
     }
 
@@ -166,8 +170,11 @@ namespace ThermalFlaskMod
     {
         private static void Postfix(GearItem gearItem, ref bool __result)
         {
-            if (!__result && gearItem != null && FlaskContents.StewsAccepted && FlaskContents.IsStew(gearItem))
-                __result = true;
+            if (__result || gearItem == null)
+                return;
+
+            __result = (FlaskContents.StewsAccepted && FlaskContents.IsStew(gearItem))
+                || (FlaskWater.Accepted && FlaskWater.IsBottle(gearItem));
         }
     }
 
@@ -191,7 +198,9 @@ namespace ThermalFlaskMod
     {
         private static void Prefix() => FlaskContents.Loading = true;
 
-        private static void Postfix() => FlaskContents.Loading = false;
+        // A finalizer also runs when loading fails with an exception. Otherwise
+        // flasks would go on accepting anything, without a capacity limit.
+        private static void Finalizer() => FlaskContents.Loading = false;
     }
 
     // InsulatedFlask.Deserialize looks for a liquid container on each item it
@@ -246,7 +255,7 @@ namespace ThermalFlaskMod
         private static void Postfix(InsulatedFlask __instance, ref string __result)
         {
             if (!string.IsNullOrEmpty(__result))
-                __result = FlaskContents.FixLabel(__instance, __result);
+                __result = FlaskHeating.AppendHeat(__instance, FlaskContents.FixLabel(__instance, __result));
         }
     }
 }

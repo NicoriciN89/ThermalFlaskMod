@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!--Set this to your game install directory before building.-->
-    <TheLongDarkPath>W:/Steam/steamapps/common/TheLongDark</TheLongDarkPath>
+    <!-- The game install directory. Override with -p:TheLongDarkPath="..." or a TheLongDarkPath environment variable. -->
+    <TheLongDarkPath Condition="'$(TheLongDarkPath)' == ''">C:/Program Files (x86)/Steam/steamapps/common/TheLongDark</TheLongDarkPath>
   </PropertyGroup>
 
   <PropertyGroup>
